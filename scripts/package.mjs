@@ -26,7 +26,7 @@ export async function packageSpotify() {
   const sdk = JSON.parse(await sourceFile('vendor/plugin-sdk/package.json'));
   const files = new Map();
   for (const name of ['manifest.json', 'main.js', 'spotify.js', 'README.md', 'LICENSE', 'NOTICE',
-    'assets/spotify-monochrome.svg', 'assets/spotify-original.webp']) {
+    'assets/spotify-black.svg', 'assets/spotify-green.svg']) {
     files.set(name, await sourceFile(name));
   }
   // Source tests use the vendored SDK; the host requires its ordinary node_modules layout.

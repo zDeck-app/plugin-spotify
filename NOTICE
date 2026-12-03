@@ -32,8 +32,40 @@ are MIT licensed, Copyright (c) 2026 Zane Helton; see LICENSE and
 vendor/plugin-sdk/LICENSE. Packaging only rewrites the two local SDK import
 specifiers to the host-required bundled node_modules layout.
 
-Spotify icon exceptions: the monochrome path derives from Simple Icons (CC0 1.0
-Universal), with neutral fill and presentation metadata edits. The original
-WebP is user-supplied, resized losslessly; upstream provenance/license was not
-provided. Neither Spotify logo nor trademarks are claimed under this plugin's
-MIT license. See README.md for attribution links and redistribution caveats.
+Official Spotify icon assets (not covered by the plugin code's MIT license)
+Retrieved 2026-12-03 UTC directly over HTTPS from Spotify's public asset URL:
+https://developer.spotify.com/images/guidelines/design/2024-spotify-logo-icon.zip
+Linked as "Download Icon" by the official guidelines:
+https://developer.spotify.com/documentation/design#using-our-logo
+ZIP SHA-256:
+7e1983c32004db74a8e4a5c705e1bffcf11b829f6da74c52d678621238e2846d
+
+Selected regular ZIP members were copied byte-for-byte, with local filenames
+only changed. No redraw, recoloring, resizing, re-encoding or SVG edits:
+Primary_Logo_Black_RGB.svg -> assets/spotify-black.svg (1242 bytes)
+5595afea0e6f009b1dd8529511204d0fd5ca035e49c85409d1697063b3c27a05  assets/spotify-black.svg
+Primary_Logo_Green_RGB.svg -> assets/spotify-green.svg (1255 bytes)
+ead72f82725038389cca09f439fdb7807640e122500c934f2500c7036bf40dbb  assets/spotify-green.svg
+The manifest embeds black and green in icons[], and the same green bytes in
+its top-level icon thumbnail. No separate thumbnail asset is used.
+
+The ZIP contains no license file. Spotify logos and trademarks remain the
+property of Spotify; copyright and trademark rights are reserved by their
+respective owners. The source guidelines page bears Copyright 2026 Spotify AB.
+Official sourcing is not a blanket redistribution license or legal permission.
+Review Spotify's applicable guidelines and terms before public distribution:
+https://developer.spotify.com/terms
+No affiliation with, sponsorship by, or endorsement from Spotify is implied.
+
+Guidelines specify icon-only use for limited space or established branding,
+minimum 21px digital size, exclusion zone half the icon height, green on black
+or white, black on light backgrounds and white on dark backgrounds; no logo
+alterations. The host cannot enforce these backgrounds, sizes or clear space.
+The guidelines also restrict application logos/naming and co-branding; this
+integration-identification use is not a claim of compliance or approval.
+
+Historical assets remain in the retained Git history, NOT in new payloads:
+the gray Simple Icons-derived redraw, user-supplied WebP of unknown upstream
+provenance, and previously unattributed raster thumbnail. Historical CC0 claims
+were not independently verified and are not asserted here. History was not
+scrubbed or rewritten; these replacements do not remediate historical copies.

@@ -1,6 +1,6 @@
 # Spotify for zDeck
 
-This MIT-licensed plugin controls Spotify desktop on **macOS only** through local
+This plugin's MIT-licensed code controls Spotify desktop on **macOS only** through local
 JavaScript for Automation (`/usr/bin/osascript`). Windows/Linux return
 `unsupported_platform`; no parity is claimed. It uses no Spotify Web API,
 credentials or OAuth. Node.js **22.18.0+** must be installed; Node is not bundled.
@@ -66,14 +66,20 @@ are not native desktop-installation or phone verification.
 
 ## Provided control icons and attribution
 
-After enabling the plugin, open a control's **Icon** picker and search **Spotify**. **spotify / Media** provides **Spotify 1** (monochrome) and **Spotify 2** (original) for any control, independently of its action. The existing Settings thumbnail and action defaults are unchanged. Both images are embedded in `manifest.json`; packaged installations need no external asset files or network access. The archive also retains their editable source assets. Picked images are copied into the deck and remain available after disabling the plugin.
+After enabling the plugin, open a control's **Icon** picker and search **Spotify**. **spotify / Media** provides **Spotify 1** (official black) and **Spotify 2** (official green), independently of its action. Existing icon IDs and action defaults are retained. The top-level Settings thumbnail now uses the same official green icon. There are **two unique assets, three embedded references** in `manifest.json`; no network fetch is needed. Picked images are copied into the deck and remain available after disabling the plugin; existing deck copies are not replaced automatically.
 
-- **Monochrome:** path from [Simple Icons' Spotify SVG](https://github.com/simple-icons/simple-icons/blob/develop/icons/spotify.svg), under [CC0 1.0 Universal](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md) ([legal text](https://creativecommons.org/publicdomain/zero/1.0/legalcode)). Source geometry is unchanged; presentation metadata was removed and a neutral `#80868e` fill added for visibility on both light and dark app surfaces. SVG image documents cannot inherit the app's `currentColor`, so this is intentionally a fixed neutral tone, not a theme-dependent color. Editable source: `assets/spotify-monochrome.svg` in the repository.
-- **Original:** user-supplied `spotify.webp` from Downloads; resized from 3840×3840 to 96×96 using Pillow's `thumbnail`, then saved as lossless WebP without recoloring. Repository asset: `assets/spotify-original.webp`. The supplied file's upstream provenance/license was not provided; it is not covered by this plugin's MIT license.
+- `assets/spotify-black.svg`: unmodified `Primary_Logo_Black_RGB.svg` from Spotify's official icon ZIP.
+- `assets/spotify-green.svg`: unmodified `Primary_Logo_Green_RGB.svg` from that ZIP, also used for the thumbnail.
 
-Spotify and its logo are trademarks of Spotify. CC0 does not grant trademark rights, and neither logo is claimed under the plugin's MIT license. These icons identify the integration; no affiliation or endorsement is implied. Review Spotify's applicable brand terms before redistribution.
+See [NOTICE](NOTICE) for the official download URL, retrieval date, original member names and full SHA-256 hashes. These are exact official bytes, not redraws or recolored/resized/re-encoded derivatives. Spotify logos/trademarks are **not MIT-licensed plugin code**. The ZIP has no license file; official sourcing does not establish blanket redistribution permission. No affiliation or endorsement is implied.
 
-To update an embedded icon, base64-encode its asset bytes and replace the corresponding `icons[].src` data URL in `manifest.json`; keep the existing per-image and total manifest limits. The focused icon test checks asset/manifest agreement.
+[Spotify's guidelines](https://developer.spotify.com/documentation/design#using-our-logo) allow icon-only use for limited space or established branding, specify at least **21px**, an exclusion zone of half the icon height, green on black/white backgrounds, black on light backgrounds and white on dark backgrounds, and prohibit alterations. These fixed-color assets do not adapt to themes. The host cannot ensure background, minimum rendered size or clear-space compliance. The guidelines also restrict application logos/naming and co-branding: integration identification is not a claim of legal permission or compliance. Review applicable terms before distribution.
+
+The old gray redraw, unknown-provenance WebP and unattributed thumbnail are removed from new payloads, but **remain in retained Git history**. No history scrubbing or retroactive licensing is claimed.
+
+The existing host accepts SVG base64 data URLs in image context (not inline markup), at most 8192 characters per reference and 16384 bytes for the manifest; there is no intrinsic dimension cap in this icon schema. Both official SVGs keep their original `viewBox="0 0 236.05 225.25"`. Their data URLs are 1682 (black) and 1702 (green) characters. Official PNGs exceed the per-reference cap without transformation, so SVG is used. No limits or allowed formats were loosened.
+
+To update an embedded icon, base64-encode unmodified official bytes and update all matching manifest references, NOTICE and digest tests. Tests pin asset/source correspondence and verify every embedded reference and the archive's exact asset set offline.
 
 ## Spotify and macOS permissions
 

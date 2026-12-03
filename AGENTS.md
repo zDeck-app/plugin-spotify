@@ -3,8 +3,9 @@
 Use `dev` only as the default branch; no `main`. Commit coherent changes with
 tests. Never create remotes, push, publish, sign or deploy unless asked. The
 user confirms ownership of npm scope `@zdeck` and GitHub organization
-`zDeck-app`. The repository URL is planned and the npm package is unpublished;
-do not imply availability.
+`zDeck-app`. Source: https://github.com/zDeck-app/plugin-spotify (branch `dev`).
+The npm wrapper is unsigned: do not imply a signed release, or an installation
+or live-operation guarantee it does not have.
 
 Independent workflow (Node >=22.18.0):
 

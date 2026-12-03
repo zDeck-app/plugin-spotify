@@ -5,16 +5,15 @@ JavaScript for Automation (`/usr/bin/osascript`). Windows/Linux return
 `unsupported_platform`; no parity is claimed. It uses no Spotify Web API,
 credentials or OAuth. Node.js **22.18.0+** must be installed; Node is not bundled.
 
-## Local standalone status
+## Standalone status
 
-Version **0.1.1**, stable plugin ID `spotify`, protocol `1`. The npm name
-`@zdeck/plugin-spotify` is unpublished. The user confirms ownership of the npm
-scope `@zdeck` and GitHub organization `zDeck-app`.
-https://github.com/zDeck-app/plugin-spotify is a **planned, unpublished** repository,
-not an available remote. Nothing here was pushed, published or signed. This is
-not a replacement for the historical signed 0.1.0 registry artifact. Original
-Zane Helton authorship, MIT notices and plugin-only Git history are retained;
-see [NOTICE](NOTICE) for source commits and SDK hashes.
+Version **0.1.1**, stable plugin ID `spotify`, protocol `1`. Source:
+https://github.com/zDeck-app/plugin-spotify (branch `dev`).
+`@zdeck/plugin-spotify` is distributed as an unsigned npm wrapper around this
+prebuilt archive; this package is not signed, and no publication outcome is
+claimed here. This is not a replacement for the historical signed 0.1.0 registry
+artifact. Original Zane Helton authorship, MIT notices and plugin-only Git
+history are retained; see [NOTICE](NOTICE) for source commits and SDK hashes.
 
 ## Develop, test and build independently
 

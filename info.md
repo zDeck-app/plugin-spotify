@@ -5,11 +5,9 @@ next/previous track and player volume (integer 0–100). Read a manually request
 snapshot of title, artist, playback state and volume. No Spotify Web API, OAuth,
 credentials, automatic polling or command retries are used.
 
-Version 0.1.1 is a local unsigned standalone package, not a published npm release
-or signed registry release. The npm name is @zdeck/plugin-spotify. The user
-confirms ownership of npm scope @zdeck and GitHub organization zDeck-app.
-https://github.com/zDeck-app/plugin-spotify
-is the planned, unpublished repository URL. The npm wrapper carries prebuilt
+Version 0.1.1 is an unsigned standalone package, not a signed registry release;
+no publication outcome is claimed here. Source: https://github.com/zDeck-app/plugin-spotify
+(branch dev). The npm wrapper for @zdeck/plugin-spotify carries prebuilt
 dist/spotify.zdx; npm installation does not install or enable a zDeck plugin.
 
 Requires macOS, Spotify installed at /Applications/Spotify.app and already open

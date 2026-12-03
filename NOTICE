@@ -1,0 +1,39 @@
+Provenance — zDeck Spotify standalone extraction
+
+Original source: https://github.com/ZaneH/zdeck
+Extraction source: d0caf618660e870c8ac2b931dcdf48f22bc92d59 (dev)
+Historical signed-release source: c688567f8359f6d20ff4a7ee30ba6c18e25cc963
+The historical signed Spotify 0.1.0 release is not this unsigned 0.1.1 artifact.
+Historical archive SHA-256:
+4483286cdfe8fed0620879b7cca4821cd63932b8579181e79fff067b66980d8a
+No historical release/archive was modified, replaced or re-signed.
+
+Plugin history was preserved by git subtree split --prefix=plugins/spotify
+at the extraction source in a disposable clone. Split tip:
+88a99f71eba94bdb9b499bec5b1c372be2414af0
+Original authors and MIT copyright/license notices are retained. The inherited
+source-development .npmrc was removed from the standalone working tree.
+
+vendor/plugin-sdk contains the exact, unmodified four files from
+packages/plugin-sdk at the extraction source. The SDK still declares 0.1.0, but
+contains extensions absent from the published npm SDK 0.1.0; do not substitute it.
+SHA-256 (paths relative to vendor/plugin-sdk):
+fc97528e3855209a386c0b66c53f5740146ea0550996dd9b369cae4854a52a44  index.js
+14a13aa6cf5444d32116028a8076129b56c6297de87aef8f13f2f3e3b3ac8d9a  index.d.ts
+ecf16c1cdf9d8f1e437cd23bf6d72d28af4ef4528e4f04fd8407f3c775310243  package.json
+16b1ff78375f7b75f51dc66fe7e238a811a6e478aea656e5b91af48978fa4a26  LICENSE
+
+scripts/package.mjs is adapted from the standalone Home Assistant packager at
+31c3b26233d431aa5b944e655449a430748d73a4. scripts/package-zdx.mjs is copied
+unchanged from that repository; its source is scripts/package-zdx.mjs in zdeck
+at the extraction source with app-specific imports and CLI dispatch removed.
+Its deterministic ZIP and safety checks are retained. These scripts and the SDK
+are MIT licensed, Copyright (c) 2026 Zane Helton; see LICENSE and
+vendor/plugin-sdk/LICENSE. Packaging only rewrites the two local SDK import
+specifiers to the host-required bundled node_modules layout.
+
+Spotify icon exceptions: the monochrome path derives from Simple Icons (CC0 1.0
+Universal), with neutral fill and presentation metadata edits. The original
+WebP is user-supplied, resized losslessly; upstream provenance/license was not
+provided. Neither Spotify logo nor trademarks are claimed under this plugin's
+MIT license. See README.md for attribution links and redistribution caveats.

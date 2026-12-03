@@ -1,41 +1,71 @@
-# Spotify local plugin folder
+# Spotify for zDeck
 
-This MIT-licensed reference plugin controls Spotify desktop on macOS through local Automation. It does not use the Spotify Web API, credentials or OAuth. An installed Node.js **22.18.0 or newer** is required; Node itself is not bundled.
+This MIT-licensed plugin controls Spotify desktop on **macOS only** through local
+JavaScript for Automation (`/usr/bin/osascript`). Windows/Linux return
+`unsupported_platform`; no parity is claimed. It uses no Spotify Web API,
+credentials or OAuth. Node.js **22.18.0+** must be installed; Node is not bundled.
 
-## Develop from this repository
+## Local standalone status
 
-`@zdeck/plugin-sdk@0.1.0` is published on the public npm registry. The plugin pins that exact version. From the repository root:
+Version **0.1.1**, stable plugin ID `spotify`, protocol `1`. The npm name
+`@zdeck-app/plugin-spotify` is provisional and scope ownership is unverified.
+https://github.com/zDeck-app/plugin-spotify is a **planned, unpublished** repository,
+not an available remote. Nothing here was pushed, published or signed. This is
+not a replacement for the historical signed 0.1.0 registry artifact. Original
+Zane Helton authorship, MIT notices and plugin-only Git history are retained;
+see [NOTICE](NOTICE) for source commits and SDK hashes.
+
+## Develop, test and build independently
+
+From this repository root, with Node >=22.18.0:
 
 ```sh
-npm install --prefix plugins/spotify --ignore-scripts --no-audit --no-fund
-printf '{"protocolVersion":1,"id":"dev","type":"describe"}\n' | node plugins/spotify/main.js
+npm install --ignore-scripts --no-audit --no-fund
+npm test
+npm run build
+npm pack --ignore-scripts --pack-destination /absolute/existing/temp/directory
 ```
 
-npm installs regular SDK files from the registry, not a repository-relative `file:` dependency or symlink. The lockfile records the published tarball and integrity. The project-only `.npmrc` retains `install-links=true` as a safeguard for intentional local-file experiments; normal installs use the registry package. `describe` reads only the manifest and does not access Spotify or request Automation permission.
+The only development dependency is pinned `fflate@0.8.3`. Tests inject fake process
+and installation checks; they never control Spotify or run AppleScript. Packaging
+reads local files only, never evaluates the plugin and needs no app checkout.
+Tests also stage an isolated standalone copy and check the npm tarball contract.
 
-This command updates the repository's dependency-managed `node_modules`; it does not repair a separate installed `~/.config` plugin folder. The desktop catalog still rejects SDK symlinks. For desktop installation, use the complete packaged folder below rather than an older source copy or partial SDK installation.
+The exact four SDK files in `vendor/plugin-sdk` are copied from the extraction
+source. Although labeled 0.1.0, they include extensions missing from the published
+SDK 0.1.0: **do not replace them with the npm SDK**. Source imports use these
+vendored files; packaging rewrites only their import specifiers to the ordinary
+host-required `node_modules/@zdeck/plugin-sdk` layout. No other runtime dependency
+is needed: Spotify and the SDK import only Node built-ins and local files.
 
-## Build the self-contained folder (from the repository)
+`npm run build` produces a deterministic, unsigned **dist/spotify.zdx** ZIP with
+root manifest, entrypoint, core, metadata, README, LICENSE, NOTICE, both icon
+assets and the four SDK files as ordinary files. Recipients need no npm install.
+The npm wrapper includes only the prebuilt archive, info.md, LICENSE and npm's
+automatic package.json/README. It has no runtime dependencies or lifecycle hooks:
+**build before packing**. Generated dist, node_modules and tarballs are ignored.
 
-Run `npm run plugin:package:spotify` from the repository root. This offline command copies the runtime files and the public SDK into `dist/plugins/spotify`. It installs nothing, makes no network request and does not execute the plugin. Build the app before packaging: the normal app build may clear `dist`.
+## Install and enable deliberately
 
-Recipients do **not** run `npm install`. The packager copies real SDK files directly from the SDK source, not from development `node_modules`, and records the bundled SDK version (`0.1.0`); no repository-relative dependency or development lockfile is distributed.
+1. Review source, origin, licenses and the unsigned archive. Plugins are not
+   sandboxed and can access user-level files, network and OS permissions.
+2. In a compatible zDeck desktop host, select the local `.zdx` archive using the
+   plugin archive installer. Review identity `spotify` / `0.1.1` before confirming.
+   Installation is separate from trust, enablement and live execution. Never
+   overwrite an existing plugin ID without reviewing/backing it up yourself.
+3. Select Spotify, acknowledge trust and enable it deliberately. Node is detected
+   by the host; install Node >=22.18 and refresh if it is missing.
+4. Read state or add actions from the editor's Plugins category and intentionally
+   Run when ready. Preview is simulated. There is no automatic polling or action
+   replay. The host may restore enablement only for an unchanged trusted package;
+   live execution remains session-only.
 
-The generated folder contains `manifest.json`, `main.js`, `spotify.js`, ESM package metadata, this README, the plugin MIT license, and the real SDK under `node_modules/@zdeck/plugin-sdk` with its own MIT license. The `.zdeck-generated` marker identifies packager-owned output. Keep the whole folder together; the source scripts alone are not a self-contained installation.
-
-## Install and enable
-
-1. Review the source, origin and both licenses. A plugin can access your user-level files, network and OS permissions. Stdio is not a sandbox.
-2. In desktop Settings, choose **External plugin → Open plugin folder**. The default is `~/.config/zdeck/plugins` (an absolute `XDG_CONFIG_HOME` is honored on Linux).
-3. Copy the complete generated `spotify` folder into that directory, so the fixed files are at `plugins/spotify/manifest.json` and `plugins/spotify/main.js`. Do not replace an existing user installation without reviewing/backing it up yourself. The packaging command never installs into your home directory.
-4. Choose **Refresh**, select Spotify, acknowledge trust and **Enable plugin**. Node is detected automatically; there are no executable paths to enter. If no supported Node is found, install Node >=22.18 and Refresh.
-5. Enabling reads the plugin description only. Read state is a separate intentional operation. Add actions from the editor's Plugins category, configure their integer arguments, and deliberately Run when ready. Preview remains simulated.
-
-Only one plugin is active at a time. Disconnect before switching. Enabling is session-local, with no startup persistence, automatic polling, reconnect or action replay. Folder discovery and Refresh never execute the plugin; runtime discovery only probes Node's version.
+Build/pack never install, trust or enable anything. Local mocked/packaging tests
+are not native desktop-installation or phone verification.
 
 ## Provided control icons and attribution
 
-After enabling the plugin, open a control's **Icon** picker and search **Spotify**. **spotify / Media** provides **Spotify (monochrome)** and **Spotify (original)** for any control, independently of its action. The existing Settings thumbnail and action defaults are unchanged. Both images are embedded in `manifest.json`; packaged installations need no asset files or network access. Picked images are copied into the deck and remain available after disabling the plugin.
+After enabling the plugin, open a control's **Icon** picker and search **Spotify**. **spotify / Media** provides **Spotify 1** (monochrome) and **Spotify 2** (original) for any control, independently of its action. The existing Settings thumbnail and action defaults are unchanged. Both images are embedded in `manifest.json`; packaged installations need no external asset files or network access. The archive also retains their editable source assets. Picked images are copied into the deck and remain available after disabling the plugin.
 
 - **Monochrome:** path from [Simple Icons' Spotify SVG](https://github.com/simple-icons/simple-icons/blob/develop/icons/spotify.svg), under [CC0 1.0 Universal](https://github.com/simple-icons/simple-icons/blob/develop/LICENSE.md) ([legal text](https://creativecommons.org/publicdomain/zero/1.0/legalcode)). Source geometry is unchanged; presentation metadata was removed and a neutral `#80868e` fill added for visibility on both light and dark app surfaces. SVG image documents cannot inherit the app's `currentColor`, so this is intentionally a fixed neutral tone, not a theme-dependent color. Editable source: `assets/spotify-monochrome.svg` in the repository.
 - **Original:** user-supplied `spotify.webp` from Downloads; resized from 3840×3840 to 96×96 using Pillow's `thumbnail`, then saved as lossless WebP without recoloring. Repository asset: `assets/spotify-original.webp`. The supplied file's upstream provenance/license was not provided; it is not covered by this plugin's MIT license.

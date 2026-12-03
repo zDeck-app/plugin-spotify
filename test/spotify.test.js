@@ -52,6 +52,7 @@ test('invalid action/arguments never reach process runner', async () => {
 test('platform and installation checks precede any automation', async () => {
   for (const [options, expected] of [
     [{ platform: 'linux' }, 'unsupported_platform'],
+    [{ platform: 'win32' }, 'unsupported_platform'],
     [{ appExists: async () => { throw new Error('/private/path'); } }, 'app_missing'],
   ]) {
     const { plugin, calls } = fake(options);

@@ -1,4 +1,4 @@
-import { serve } from '@zdeck/plugin-sdk';
+import { serve } from './vendor/plugin-sdk/index.js';
 import { createSpotify } from './spotify.js';
 
 try {

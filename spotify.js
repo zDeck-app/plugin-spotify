@@ -2,7 +2,7 @@ import { execFile } from 'node:child_process';
 import { access } from 'node:fs/promises';
 import { constants } from 'node:fs';
 import manifest from './manifest.json' with { type: 'json' };
-import { PluginError, validateArguments, validateManifest } from '@zdeck/plugin-sdk';
+import { PluginError, validateArguments, validateManifest } from './vendor/plugin-sdk/index.js';
 
 const APP_PATH = '/Applications/Spotify.app';
 const preflight = `const app = Application('com.spotify.client');

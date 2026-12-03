@@ -8,7 +8,8 @@ credentials or OAuth. Node.js **22.18.0+** must be installed; Node is not bundle
 ## Local standalone status
 
 Version **0.1.1**, stable plugin ID `spotify`, protocol `1`. The npm name
-`@zdeck-app/plugin-spotify` is provisional and scope ownership is unverified.
+`@zdeck/plugin-spotify` is unpublished. The user confirms ownership of the npm
+scope `@zdeck` and GitHub organization `zDeck-app`.
 https://github.com/zDeck-app/plugin-spotify is a **planned, unpublished** repository,
 not an available remote. Nothing here was pushed, published or signed. This is
 not a replacement for the historical signed 0.1.0 registry artifact. Original

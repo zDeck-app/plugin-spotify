@@ -6,8 +6,9 @@ snapshot of title, artist, playback state and volume. No Spotify Web API, OAuth,
 credentials, automatic polling or command retries are used.
 
 Version 0.1.1 is a local unsigned standalone package, not a published npm release
-or signed registry release. @zdeck-app/plugin-spotify is a provisional npm name;
-package scope ownership is unverified. https://github.com/zDeck-app/plugin-spotify
+or signed registry release. The npm name is @zdeck/plugin-spotify. The user
+confirms ownership of npm scope @zdeck and GitHub organization zDeck-app.
+https://github.com/zDeck-app/plugin-spotify
 is the planned, unpublished repository URL. The npm wrapper carries prebuilt
 dist/spotify.zdx; npm installation does not install or enable a zDeck plugin.
 

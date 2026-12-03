@@ -109,7 +109,7 @@ test('isolated standalone build, safe deterministic ZIP, bundled runtime and exa
       assert.equal(manifest.icons[index].src.split(',')[1], bytes.toString('base64'));
     }
     const metadata = json(files['package.json']);
-    assert.equal(metadata.name, '@zdeck-app/plugin-spotify');
+    assert.equal(metadata.name, '@zdeck/plugin-spotify');
     assert.equal(metadata.version, manifest.version);
     assert.deepEqual(metadata.dependencies, { '@zdeck/plugin-sdk': '0.1.0' });
     assert.equal(metadata.scripts, undefined);
@@ -143,7 +143,7 @@ test('isolated standalone build, safe deterministic ZIP, bundled runtime and exa
     assert.deepEqual(npmFiles.get('package/dist/spotify.zdx'), archive);
     assert.deepEqual(npmFiles.get('package/info.md'), await readFile(join(repo, 'info.md')));
     const npm = json(npmFiles.get('package/package.json'));
-    assert.equal(npm.name, '@zdeck-app/plugin-spotify');
+    assert.equal(npm.name, '@zdeck/plugin-spotify');
     assert.equal(npm.version, manifest.version);
     assert.ok(npm.keywords.includes('zdeck-plugin'));
     for (const key of ['dependencies', 'optionalDependencies', 'peerDependencies', 'bundledDependencies', 'bundleDependencies']) assert.equal(npm[key], undefined);

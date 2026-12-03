@@ -2,7 +2,9 @@
 
 Use `dev` only as the default branch; no `main`. Commit coherent changes with
 tests. Never create remotes, push, publish, sign or deploy unless asked. The
-GitHub URL and npm name are planned/unpublished; scope ownership is unverified.
+user confirms ownership of npm scope `@zdeck` and GitHub organization
+`zDeck-app`. The repository URL is planned and the npm package is unpublished;
+do not imply availability.
 
 Independent workflow (Node >=22.18.0):
 

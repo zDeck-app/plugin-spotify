@@ -1,5 +1,5 @@
 {
-  "name": "@zdeck-app/plugin-spotify",
+  "name": "@zdeck/plugin-spotify",
   "version": "0.1.1",
   "description": "Local macOS Spotify desktop controls for zDeck; prebuilt plugin archive",
   "type": "module",
